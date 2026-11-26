@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaime Chizavane · IT Operations & Service Management · Maputo</title>
+<meta name="description" content="Jaime Chizavane: IT operations and service management leader in banking (FNB Moçambique, Absa, Barclays) and co-founder of eKutiva Solutions. Maputo, Mozambique.">
+<meta name="color-scheme" content="light dark">
+<script>
+/* skin: White (default), Wire or BIOS (system dark mode). Language: stored choice, else the browser's (English if it is English, otherwise Portuguese). Set before first paint. */
+try { var t = localStorage.getItem('bx-skin-theme'); if (t === 'blue') t = 'bios'; if (['white','wire','bios'].indexOf(t) > -1) document.documentElement.setAttribute('data-theme', t);
+  var l = localStorage.getItem('bx-lang') || ((navigator.language || 'pt').slice(0,2) === 'en' ? 'en' : 'pt'); document.documentElement.lang = l; } catch (e) {}
+</script>
+<style>
+@font-face{font-family:'VT323';font-weight:400;font-display:swap;src:url(fonts/VT323-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:100 700;font-display:swap;src:url(fonts/IBMPlexSans-100-700.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(fonts/IBMPlexMono-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(fonts/IBMPlexMono-500.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:600;font-display:swap;src:url(fonts/IBMPlexMono-600.woff2) format('woff2')}
+
+/* ---- BIOS skin tokens (docs/branding/ekuschool-bios-skin-guidelines.html): every colour is one of the 16 VGA colours ---- */
+:root{
+  --bx-bg:#FFFFFF;--bx-field:#FFFFFF;--bx-fg:#000000;--bx-dim:#555555;--bx-frame:#0000AA;--bx-hair:#AAAAAA;
+  --bx-bar:#0000AA;--bx-bar-ink:#FFFFFF;--bx-select:#0000AA;--bx-select-ink:#FFFFFF;--bx-value:#0000AA;--bx-accent:#0000AA;--bx-accent-ink:#FFFFFF;
+  --bx-ok-bg:#55FF55;--bx-ok-ink:#000000;--bx-warn-bg:#FFFF55;--bx-warn-ink:#000000;--bx-err-bg:#AA0000;--bx-err-ink:#FFFFFF;
+  --bx-info-bg:#55FFFF;--bx-info-ink:#000000;--bx-shadow:#000000;
+  --bx-border:2px solid;--bx-border-strong:3px double;--bx-shadow-s:4px;--bx-shadow-l:8px;--bx-case:uppercase;--bx-open:"< ";--bx-close:" >";
+  --bx-font-ui:VT323,"Courier New",monospace;
+  --bx-font-text:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --bx-font-data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){
+  --bx-bg:#0000AA;--bx-field:#0000AA;--bx-fg:#FFFFFF;--bx-dim:#AAAAAA;--bx-frame:#FFFFFF;--bx-hair:#5555FF;
+  --bx-bar:#AAAAAA;--bx-bar-ink:#000000;--bx-select:#AA0000;--bx-select-ink:#FFFFFF;--bx-value:#FFFF55;--bx-accent:#55FFFF;--bx-accent-ink:#000000;
+  --bx-err-edge:#FF5555}}
+:root[data-theme="bios"]{
+  --bx-bg:#0000AA;--bx-field:#0000AA;--bx-fg:#FFFFFF;--bx-dim:#AAAAAA;--bx-frame:#FFFFFF;--bx-hair:#5555FF;
+  --bx-bar:#AAAAAA;--bx-bar-ink:#000000;--bx-select:#AA0000;--bx-select-ink:#FFFFFF;--bx-value:#FFFF55;--bx-accent:#55FFFF;--bx-accent-ink:#000000;
+  --bx-err-edge:#FF5555}
+
+/* BIOS direction (ekuschool-bios-brand-guidelines): Setup Blue with Plex Mono text and dotted-leader menus */
+:root[data-theme="bios"]{--bx-font-text:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+/* Wireframe skin (ekuschool-bios-skin-guidelines .skin-wire): grey, 1px lines, system font, no ornaments */
+:root[data-theme="wire"]{
+  --bx-bg:#fff;--bx-field:#fff;--bx-fg:#222;--bx-dim:#777;--bx-frame:#9a9a9a;--bx-hair:#ddd;--bx-bar:#eee;--bx-bar-ink:#222;--bx-select:#ddd;--bx-select-ink:#000;--bx-value:#444;--bx-accent:#444;--bx-accent-ink:#fff;
+  --bx-ok-bg:#ddd;--bx-ok-ink:#222;--bx-warn-bg:#ddd;--bx-warn-ink:#222;--bx-err-bg:#ddd;--bx-err-ink:#222;--bx-info-bg:#ddd;--bx-info-ink:#222;--bx-shadow:#000;
+  --bx-border:1px solid;--bx-border-strong:1px solid;--bx-shadow-s:0px;--bx-shadow-l:0px;--bx-case:none;--bx-open:"";--bx-close:"";
+  --bx-font-ui:system-ui,Arial,sans-serif;--bx-font-text:system-ui,Arial,sans-serif;--bx-font-data:ui-monospace,Menlo,monospace}
+:root[data-theme="wire"] :is(.bar,.tab,.chip,.card>h2,th,td:first-child,.role,.roles b,.stat b,.btn,.seg button,.keys,.contact b,.grid h3,.status,.hero h1,.lead b){font-size:15px;letter-spacing:0;font-weight:600}
+:root[data-theme="wire"] .hero h1{font-size:44px}:root[data-theme="wire"] .stat b{font-size:28px}:root[data-theme="wire"] .grid h3{font-size:19px}
+@media print{:root,:root[data-theme="bios"]{
+  --bx-bg:#FFFFFF;--bx-field:#FFFFFF;--bx-fg:#000000;--bx-dim:#555555;--bx-frame:#0000AA;--bx-hair:#AAAAAA;--bx-bar:#0000AA;--bx-bar-ink:#FFFFFF;
+  --bx-select:#0000AA;--bx-select-ink:#FFFFFF;--bx-value:#0000AA;--bx-accent:#0000AA;--bx-accent-ink:#FFFFFF}}
+
+/* ---- page ---- */
+*{box-sizing:border-box}
+html{background:var(--bx-bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bx-bg);color:var(--bx-fg);font:400 17px/1.6 var(--bx-font-text)}
+a{color:var(--bx-accent);text-underline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;padding:6px 12px;background:var(--bx-select);color:var(--bx-select-ink);font:22px var(--bx-font-ui)}
+.skip:focus{left:8px;top:8px;z-index:9}
+:focus-visible{outline:3px solid var(--bx-value);outline-offset:2px}
+.screen{max-width:1000px;margin:20px auto;border:var(--bx-border-strong) var(--bx-frame);background:var(--bx-bg);box-shadow:var(--bx-shadow-l) var(--bx-shadow-l) 0 var(--bx-shadow)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:2px 14px;background:var(--bx-bar);color:var(--bx-bar-ink);font:26px/1.3 var(--bx-font-ui);letter-spacing:.06em;text-transform:var(--bx-case)}
+.tabs{display:flex;overflow-x:auto;border-bottom:var(--bx-border-strong) var(--bx-frame)}
+.tab{flex:none;padding:2px 18px;color:var(--bx-fg);font:24px/1.4 var(--bx-font-ui);letter-spacing:.06em;text-transform:var(--bx-case);text-decoration:none}
+.tab:hover,.tab:focus-visible,.tab[aria-current="true"]{background:var(--bx-select);color:var(--bx-select-ink)}
+main{padding:12px 24px 28px}
+h1,h2,h3{font-weight:400;margin:0}
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;padding:18px 0 6px}
+.hero h1{font:72px/.95 var(--bx-font-ui);letter-spacing:.02em;text-transform:var(--bx-case)}
+.role{margin:8px 0 2px;color:var(--bx-value);font:30px/1.1 var(--bx-font-ui);letter-spacing:.05em;text-transform:var(--bx-case)}
+.where{margin:0;color:var(--bx-dim);font:400 15px var(--bx-font-data)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chip{display:inline-flex;padding:0 8px;border:var(--bx-border) var(--bx-frame);background:var(--bx-field);font:21px/1.4 var(--bx-font-ui);letter-spacing:.06em;text-transform:var(--bx-case)}
+.stats{display:flex;gap:12px}
+.stat{min-width:116px;border:var(--bx-border) var(--bx-frame);padding:8px 14px}
+.stat b{display:block;font:46px/1 var(--bx-font-ui);letter-spacing:.03em}
+.stat span{display:block;color:var(--bx-dim);font:400 13px/1.3 var(--bx-font-text)}
+.card{position:relative;margin-top:30px;padding:26px 20px 18px;border:var(--bx-border) var(--bx-frame);background:var(--bx-bg)}
+.card>h2{position:absolute;top:-.62em;left:14px;padding:0 8px;background:var(--bx-bg);color:var(--bx-accent);font:24px/1.2 var(--bx-font-ui);letter-spacing:.08em;text-transform:var(--bx-case)}
+.card p{margin:0 0 1em;max-width:70ch}.card p:last-child{margin-bottom:0}
+.dim{color:var(--bx-dim)}
+table{width:100%;border-collapse:collapse;font:400 15px/1.5 var(--bx-font-text)}
+th,td{padding:8px 10px;border:1px solid var(--bx-hair);text-align:left;vertical-align:top}
+th{color:var(--bx-dim);font:20px/1.2 var(--bx-font-ui);letter-spacing:.1em;text-transform:var(--bx-case);white-space:nowrap}
+td:first-child{color:var(--bx-accent);font:22px/1.3 var(--bx-font-ui);letter-spacing:.04em;text-transform:var(--bx-case);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 22px}
+.grid .card{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.grid h3{font:28px/1.1 var(--bx-font-ui);letter-spacing:.05em;text-transform:var(--bx-case)}
+.grid p{font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:0;list-style:none}
+.status{display:inline-block;padding:0 8px;font:20px/1.4 var(--bx-font-ui);letter-spacing:.08em;text-transform:var(--bx-case);background:var(--bx-info-bg);color:var(--bx-info-ink)}
+.roles{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.roles li{display:grid;grid-template-columns:minmax(0,230px) 1fr;gap:14px;padding-bottom:10px;border-bottom:1px dashed var(--bx-hair)}
+.roles li:last-child{border:0;padding:0}
+.roles b{font:24px/1.2 var(--bx-font-ui);letter-spacing:.05em;text-transform:var(--bx-case);color:var(--bx-value)}
+.contact{margin:0;padding:0;list-style:none}
+.contact li{display:flex;gap:12px;align-items:baseline;padding:4px 0}
+.contact li[hidden]{display:none}
+.contact b{flex:none;width:110px;color:var(--bx-accent);font:22px/1.2 var(--bx-font-ui);letter-spacing:.08em;text-transform:var(--bx-case)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:2px 18px;border:var(--bx-border) var(--bx-accent);background:var(--bx-accent);color:var(--bx-accent-ink);font:24px/1 var(--bx-font-ui);letter-spacing:.06em;text-transform:var(--bx-case);text-decoration:none;cursor:pointer}
+.btn::before{content:var(--bx-open)}.btn::after{content:var(--bx-close)}
+.btn:hover,.btn:focus-visible{background:var(--bx-select);color:var(--bx-select-ink);border-color:var(--bx-frame)}
+.seg{display:inline-flex;border:var(--bx-border) var(--bx-frame)}
+.seg button{min-height:34px;padding:0 12px;border:0;background:transparent;color:var(--bx-fg);font:22px/1 var(--bx-font-ui);letter-spacing:.06em;text-transform:var(--bx-case);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--bx-select);color:var(--bx-select-ink)}
+.keys{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:6px 14px;border-top:var(--bx-border-strong) var(--bx-frame);background:var(--bx-bar);color:var(--bx-bar-ink);font:22px/1.4 var(--bx-font-ui);letter-spacing:.05em;text-transform:var(--bx-case)}
+.opts{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:6px 14px;border-bottom:1px dashed var(--bx-hair)}
+.opts .grp{display:flex;align-items:center;gap:10px}
+.opts label,.opts .lbl{color:var(--bx-dim);font:20px/1 var(--bx-font-ui);letter-spacing:.08em;text-transform:var(--bx-case)}
+@media (max-width:760px){
+  .screen{margin:0;border-width:3px;box-shadow:none}
+  main{padding:8px 14px 24px}
+  .hero{grid-template-columns:1fr}.hero h1{font-size:52px}.stats{flex-wrap:wrap}
+  .grid{grid-template-columns:1fr}
+  .roles li{grid-template-columns:1fr;gap:2px}
+  table,tbody,tr,td,th{display:block}thead{display:none}
+  tr{padding:8px 0;border-bottom:1px solid var(--bx-hair)}td{border:0;padding:2px 10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.tabs,.opts,.skip{display:none}.screen{box-shadow:none;margin:0}}
+/* ---- additions: leader menu, timeline, filters, boot screen, console, toast, themes ---- */
+.menu{margin:0;padding:0;list-style:none;font:22px/1.35 var(--bx-font-ui);max-width:560px}
+.menu li{display:flex;gap:8px;align-items:baseline;padding:0 8px}
+.menu .lead{flex:1;min-width:16px;border-bottom:2px dotted var(--bx-dim);transform:translateY(-4px)}
+.menu .v{color:var(--bx-value)}.menu .v::before{content:"["}.menu .v::after{content:"]"}
+.menu li:hover{background:var(--bx-select);color:var(--bx-select-ink)}.menu li:hover .v{color:var(--bx-select-ink)}.menu li:hover .lead{border-color:var(--bx-select-ink)}
+:root[data-theme="wire"] .menu{font:15px/1.7 system-ui,Arial,sans-serif}
+.tl{position:relative;margin:0;padding:0 0 0 22px;list-style:none;border-left:var(--bx-border) var(--bx-frame)}
+.tl li{position:relative;padding:0 0 18px}.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-30px;top:.55em;width:12px;height:12px;background:var(--bx-bg);border:var(--bx-border) var(--bx-accent)}
+.tl li.now::before{background:var(--bx-accent);animation:blink 1.1s steps(2) infinite}
+.tl .when{display:inline-block;margin-right:8px;color:var(--bx-value);font:22px/1.2 var(--bx-font-ui);letter-spacing:.05em;text-transform:var(--bx-case)}
+.tl b{font:600 17px var(--bx-font-text)}.tl p{margin:2px 0 0;color:var(--bx-dim);font-size:15px}
+@keyframes blink{50%{opacity:.2}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{cursor:pointer;color:var(--bx-fg)}.filters button[aria-pressed="true"]{background:var(--bx-select);color:var(--bx-select-ink)}
+.grid article[hidden]{display:none}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fun{margin:0;padding:0;list-style:none}.fun li{padding:3px 0}.fun li::before{content:"* ";color:var(--bx-accent)}
+a.chip{text-decoration:none;color:var(--bx-fg)}a.chip:hover{background:var(--bx-select);color:var(--bx-select-ink)}
+.clock{font-family:var(--bx-font-data);font-size:.75em;letter-spacing:0}
+/* boot / POST screen */
+#boot{position:fixed;inset:0;z-index:50;display:none;padding:28px;background:#000;color:#AAAAAA;font:22px/1.35 VT323,"Courier New",monospace;cursor:pointer;overflow:auto}
+#boot.on{display:block}#boot b{color:#fff;font-weight:400}#boot .ok{color:#55FF55}#boot .hint{color:#FFFF55}
+#boot pre{margin:0;white-space:pre-wrap;font:inherit}
+/* console */
+#term{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;max-height:55vh;border-top:var(--bx-border-strong) var(--bx-frame);background:var(--bx-bg);color:var(--bx-fg)}
+#term.on{display:flex;flex-direction:column}
+#term .out{margin:0;padding:10px 16px;overflow:auto;white-space:pre-wrap;font:15px/1.5 var(--bx-font-data);flex:1}
+#term form{display:flex;gap:8px;padding:8px 16px;border-top:1px dashed var(--bx-hair);font:15px var(--bx-font-data)}
+#term input{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:inherit;outline:0;caret-color:var(--bx-accent)}
+#term .p{color:var(--bx-accent)}
+#toast{position:fixed;right:18px;bottom:62px;z-index:60;max-width:340px;padding:10px 14px;border:var(--bx-border) var(--bx-frame);background:var(--bx-warn-bg);color:var(--bx-warn-ink);font:15px/1.4 var(--bx-font-text);display:none}
+#toast.on{display:block}
+#crash{position:fixed;inset:0;z-index:70;display:none;padding:8vh 8vw;background:#0000AA;color:#fff;font:26px/1.35 VT323,monospace;cursor:pointer}
+#crash.on{display:block}
+.keys button{all:unset;cursor:pointer;padding:0 6px}.keys button:hover,.keys button:focus-visible{background:var(--bx-bar-ink);color:var(--bx-bar)}
+.keys .hk{opacity:.85}
+@media (max-width:760px){.kv{grid-template-columns:1fr}.menu{font-size:19px}.keys .hk{display:none}}
+@media print{#boot,#term,#toast,#crash{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-pt="Saltar para o conteúdo">Skip to content</a>
+<div id="boot" role="dialog" aria-label="Start-up screen" aria-live="polite"><pre id="bootout"></pre></div>
+<div id="crash" role="dialog" aria-label="Easter egg"><pre id="crashout"></pre></div>
+<div id="toast" role="status"></div>
+
+<div class="screen">
+  <div class="bar">
+    <span data-pt="Jaime Chizavane · Configuração pessoal">Jaime Chizavane · Personal setup utility</span>
+    <span class="clock" id="clock" title="Local time in Maputo">Maputo, MZ</span>
+  </div>
+  <div class="opts">
+    <div class="grp"><span class="lbl" data-pt="Língua">Language</span>
+      <span class="seg" role="group" aria-label="Language">
+        <button type="button" data-l="pt" aria-pressed="false">PT</button>
+        <button type="button" data-l="en" aria-pressed="false">EN</button>
+      </span></div>
+    <div class="grp"><span class="lbl" data-pt="Aspecto">Skin</span>
+      <span class="seg" role="group" aria-label="Skin">
+        <button type="button" data-t="white" aria-pressed="true" data-pt="Claro">White</button>
+        <button type="button" data-t="wire" aria-pressed="false" data-pt="Esboço">Wire</button>
+        <button type="button" data-t="bios" aria-pressed="false">BIOS</button>
+      </span></div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" href="#profile" data-pt="Perfil">Profile</a>
+    <a class="tab" href="#journey" data-pt="Percurso">Journey</a>
+    <a class="tab" href="#skills" data-pt="Competências">Expertise</a>
+    <a class="tab" href="#projects" data-pt="Projectos">Projects</a>
+    <a class="tab" href="#more" data-pt="Mais">More</a>
+    <a class="tab" href="#contact" data-pt="Contacto">Contact</a>
+  </nav>
+
+  <main id="main">
+    <header class="hero" id="profile">
+      <div>
+        <h1>Jaime Chizavane</h1>
+        <p class="role" data-pt="Líder de Operações e Gestão de Serviços de TI">IT Operations &amp; Service Management Leader</p>
+        <p class="where" data-pt="Maputo, Moçambique">Maputo, Mozambique</p>
+        <ul class="chips">
+          <li class="chip" data-pt="FNB Moçambique">FNB Mozambique</li>
+          <li class="chip" data-pt="Cofundador · eKutiva Solutions">Co-founder · eKutiva Solutions</li>
+          <li class="chip" data-pt="ITIL v3 · COBIT 5">ITIL v3 · COBIT 5</li>
+        </ul>
+      </div>
+      <div class="stats" aria-label="At a glance">
+        <div class="stat"><b data-count="13" id="yrs">13</b><span data-pt="anos em TI bancária">years in banking IT</span></div>
+        <div class="stat"><b data-count="9">9</b><span data-pt="certificações">certifications</span></div>
+        <div class="stat"><b data-count="19">19</b><span data-pt="projectos abaixo">projects below</span></div>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="h-about">
+      <h2 id="h-about" data-pt="Sobre">About</h2>
+      <p data-pt="Profissional de operações e gestão de serviços de TI com mais de 12 anos no sector bancário moçambicano, no FNB Moçambique, no Absa (antigo Barclays) e, antes, na Business Connexion. Sou Gestor de Entrega de Serviços de TI no FNB e actualmente desempenho, a título interino, a função de Operações de TI, responsável pela infra-estrutura em que o banco assenta, do sistema bancário central às cópias de segurança e recuperação, à gestão de postos de trabalho e aos acessos privilegiados.">IT operations and service management professional with over 12 years in Mozambique’s banking sector, at FNB Moçambique, Absa (formerly Barclays) and, earlier, Business Connexion. I am IT Service Delivery Manager at FNB and currently acting in the IT Operations role, accountable for the infrastructure the bank runs on, from the core banking platform to backup and recovery, endpoint management and privileged access.</p>
+      <p data-pt="Construo a camada operacional da TI de um banco (service desk, gestão de incidentes e problemas, SLA, governação de fornecedores e orçamento) e exijo-lhe números mensuráveis. Em 2016 cofundei a eKutiva Solutions, uma empresa moçambicana de tecnologia digital cujo agregador de pagamentos Quick-e-Pay participou no primeiro sandbox regulamentar de fintech do país.">I build the operating layer of a bank’s IT (service desk, incident and problem management, SLAs, vendor governance and budget) and hold it to measurable numbers. In 2016 I co-founded eKutiva Solutions, a Mozambican digital technology company whose payment aggregator Quick-e-Pay took part in the country’s first fintech regulatory sandbox.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-sys">
+      <h2 id="h-sys" data-pt="Informação do sistema">System information</h2>
+      <ul class="menu">
+        <li><span data-pt="Sedeado em">Based in</span><span class="lead"></span><span class="v">Maputo</span></li>
+        <li><span data-pt="Línguas">Languages</span><span class="lead"></span><span class="v" data-pt="Português · Inglês · ciChangana · ciNdau">Português · English · ciChangana · ciNdau</span></li>
+        <li><span data-pt="Foco actual">Current focus</span><span class="lead"></span><span class="v" data-pt="Serviço e entrega de TI bancária">Bank IT service &amp; delivery</span></li>
+        <li><span data-pt="Cofundou">Co-founded</span><span class="lead"></span><span class="v">eKutiva, 2016</span></li>
+        <li><span data-pt="Estudou">Studied</span><span class="lead"></span><span class="v" data-pt="Engenharia Informática">Computer Engineering</span></li>
+        <li><span data-pt="Arranques">Boot count</span><span class="lead"></span><span class="v" id="boots">1</span></li>
+      </ul>
+    </section>
+
+    <section class="card" id="journey" aria-labelledby="h-journey">
+      <h2 id="h-journey" data-pt="Percurso">Journey</h2>
+      <ol class="tl">
+        <li class="now"><span class="when" data-pt="2020 – hoje">2020 – now</span><b data-pt="Gestor de Entrega de Serviços de TI · FNB Moçambique">IT Service Delivery Manager · FNB Moçambique</b><p data-pt="Dirige o service desk de TI e a gestão de incidentes, problemas e incidentes graves, e integra o comité de gestão, responsável pelo planeamento e execução do orçamento de TI (redução de 5% das despesas operacionais dois anos seguidos). Subiu o cumprimento dos SLA de 70% para 95% e ligou os contratos de fornecedores a resultados mensuráveis. Participou na mudança do centro de dados do sistema bancário central e na migração dos servidores para Red Hat Linux, migrou os postos de trabalho para Windows 11 e implantou SD-WAN na rede.">Runs the IT service desk, incident, problem and major-incident management, and sits on the management committee, accountable for IT budget planning and execution (a 5% Opex reduction two years running). Lifted SLA attainment from 70% to 95% and tied vendor contracts to measurable outcomes. Took part in the data-centre relocation of the core banking platform and the move of the server estate to Red Hat Linux, migrated workstations to Windows 11 and rolled out SD-WAN across the network.</p></li>
+        <li class="now"><span class="when" data-pt="Ago 2026 – hoje">Aug 2026 – now</span><b data-pt="Operações de TI (interino) · FNB Moçambique">IT Operations (acting) · FNB Moçambique</b><p data-pt="Responsável pelas operações de infra-estrutura de TI do banco: o sistema bancário central, armazenamento, cópias de segurança e recuperação, virtualização, controlo de acesso à rede, telefonia e acessos privilegiados.">Accountable for the bank’s IT infrastructure operations: the core banking platform, storage, backup and recovery, virtualisation, network access control, telephony and privileged access.</p></li>
+        <li class="now"><span class="when" data-pt="2016 – hoje">2016 – now</span><b data-pt="Cofundador · eKutiva Solutions (tempo parcial)">Co-founder · eKutiva Solutions (part-time)</b><p data-pt="Uma empresa moçambicana de tecnologia que cria soluções para facilitar a vida das pessoas, da gestão de ensino à fintech: Quick-e-Pay, eKuSchool, produtos para seguros e fluxos de trabalho e projectos institucionais.">A Mozambican technology company building solutions that make people’s lives easier, from education management to fintech: Quick-e-Pay, eKuSchool, insurance and workflow products, and institutional projects.</p></li>
+        <li><span class="when" data-pt="Set 2014 – Jul 2020">Sep 2014 – Jul 2020</span><b data-pt="Absa Bank Moçambique (antigo Barclays) · Gestor de Serviço (interino), Gestor de Incidentes e Problemas">Absa Bank Moçambique (formerly Barclays) · Service Manager (acting), Incident &amp; Problem Manager</b><p data-pt="Liderou a equipa de serviço e o service desk de TI, geriu o catálogo de serviços, definiu níveis de serviço entre a TI e o negócio, alinhou fornecedores e geriu incidentes, problemas, eventos, disponibilidade e mudanças. Criou relatórios de gestão e automatização que reduziram os tempos de resposta.">Led the service team and the IT service desk, owned the service catalogue, defined service levels between IT and the business, aligned suppliers, and ran incident, problem, event, availability and change management. Delivered management reporting and automation that cut turnaround times.</p></li>
+        <li><span class="when" data-pt="Jul 2013 – Out 2014">Jul 2013 – Oct 2014</span><b data-pt="Engenheiro de Clientes e Analista de Suporte de Service Desk · Business Connexion">Customer Engineer and Service Desk Support Analyst · Business Connexion</b><p data-pt="Engenharia de clientes e suporte de service desk a organizações clientes numa operação de outsourcing para vários clientes.">Customer engineering and service desk support for client organisations in a multi-client outsourcing operation.</p></li>
+      </ol>
+    </section>
+
+    <section class="card" id="skills" aria-labelledby="h-skills">
+      <h2 id="h-skills" data-pt="Competências">Expertise</h2>
+      <table>
+        <thead><tr><th data-pt="Área">Area</th><th data-pt="O que trago">What I bring</th></tr></thead>
+        <tbody>
+          <tr><td data-pt="Gestão de serviços de TI">IT service management</td><td data-pt="Liderança de service desk, gestão de incidentes, problemas, mudanças e incidentes graves, desenho de catálogo de serviços, gestão de SLA e KPI, ITIL e COBIT.">Service desk leadership, incident, problem, change and major-incident management, service catalogue design, SLA and KPI management, ITIL and COBIT.</td></tr>
+          <tr><td data-pt="Governação e orçamento">Governance & budget</td><td data-pt="Orçamento de TI e controlo de despesas operacionais, governação de fornecedores, políticas e preparação para auditorias num banco regulado.">IT budgeting and Opex control, vendor and supplier governance, policy and audit readiness in a regulated bank.</td></tr>
+          <tr><td data-pt="Operações bancárias">Banking operations</td><td data-pt="Fecho do dia do sistema bancário central em dois bancos, saúde de servidores e postos de trabalho, manutenção e soluções definitivas nos serviços da CMDB.">End-of-day run for core banking at two banks, server and endpoint health, housekeeping, and permanent fixes across CMDB services.</td></tr>
+          <tr><td data-pt="Cartões e pagamentos">Cards & payments</td><td data-pt="Emissão e operação de cartões sob PCI DSS, comutadores Visa e SIMO, ATM e POS, RTGS, cartões virtuais e pré-pagos.">Card issuing and operations under PCI DSS, Visa and SIMO switches, ATM and POS, RTGS, virtual and pre-paid cards.</td></tr>
+          <tr><td data-pt="Infra-estrutura e segurança">Infrastructure & security</td><td data-pt="Centros de dados, virtualização, cópias de segurança e recuperação, actualizações e conformidade dos postos de trabalho, controlo de acesso à rede, gestão de acessos privilegiados.">Data centres, virtualisation, backup and recovery, patching and endpoint compliance, network access control, privileged access management.</td></tr>
+          <tr><td data-pt="Relatórios e automatização">Reporting & automation</td><td data-pt="Informação de gestão em Power BI e Tableau, monitorização, scripts, ServiceNow e Remedy.">Management information in Power BI and Tableau, monitoring, scripting, ServiceNow and Remedy.</td></tr>
+          <tr><td data-pt="Pessoas e fintech">People & fintech</td><td data-pt="Desenvolvimento e acompanhamento de equipas, entrega de projectos e programas, e cofundação de uma empresa de pagamentos e software.">Team development and coaching, project and programme delivery, and co-founding a payments and software company.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="projects" aria-labelledby="h-projects">
+      <div class="card" style="padding-bottom:22px">
+        <h2 id="h-projects" data-pt="Projectos escolhidos">Selected projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="chip" type="button" data-f="all" aria-pressed="true" data-pt="Todos">All</button>
+          <button class="chip" type="button" data-f="banking" aria-pressed="false" data-pt="Banca">Banking</button>
+          <button class="chip" type="button" data-f="cards" aria-pressed="false" data-pt="Cartões e pagamentos">Cards &amp; payments</button>
+          <button class="chip" type="button" data-f="ekutiva" aria-pressed="false">eKutiva</button>
+          <button class="chip" type="button" data-f="community" aria-pressed="false" data-pt="Comunidade">Community</button>
+        </div>
+        <div class="grid" id="grid">
+          <article class="card" data-c="banking" aria-labelledby="p1">
+            <h3 id="p1" data-pt="Reestruturação do service desk · FNB Moçambique">Service desk restructuring · FNB Moçambique</h3>
+            <p data-pt="Reestruturou o service desk e o seu modelo de escalamento, subindo o cumprimento dos SLA do primeiro e segundo nível de 70% para 95%, e ligou os contratos de fornecedores e terceiros a resultados de serviço mensuráveis.">Restructured the service desk and its escalation model, lifting SLA attainment for first and second line support from 70% to 95%, and tied vendor and third-party contracts to measurable service outcomes.</p>
+            <ul class="tags"><li class="chip" data-pt="SLA 70% → 95%">SLA 70% → 95%</li><li class="chip" data-pt="KPI de fornecedores">Vendor KPIs</li></ul>
+          </article>
+          <article class="card" data-c="banking" aria-labelledby="p2">
+            <h3 id="p2" data-pt="Mudança do centro de dados do sistema bancário central · FNB">Core banking data-centre relocation · FNB</h3>
+            <p data-pt="Participou na mudança da plataforma bancária central IBM para um novo centro de dados e, depois, na migração dos servidores de Ubuntu para Red Hat Enterprise Linux e dos postos de trabalho de Windows 10 para Windows 11.">Took part in relocating the IBM core banking platform to a new data centre, then moved the server estate from Ubuntu to Red Hat Enterprise Linux and the workstations from Windows 10 to Windows 11.</p>
+            <ul class="tags"><li class="chip" data-pt="Centro de dados">Data centre</li><li class="chip" data-pt="Migração">Migration</li><li class="chip" data-pt="Continuidade">Continuity</li></ul>
+          </article>
+          <article class="card" data-c="banking" aria-labelledby="p3">
+            <h3 id="p3" data-pt="Migração do ITSM para ServiceNow · FNB">ITSM migration to ServiceNow · FNB</h3>
+            <p data-pt="Ponto focal no FNB Moçambique para a passagem para o ServiceNow, em substituição da anterior plataforma de gestão de serviços.">Focal point at FNB Moçambique for the move onto ServiceNow, replacing the previous service management platform.</p>
+            <ul class="tags"><li class="chip" data-pt="Gestão de serviços">Service management</li><li class="chip" data-pt="Migração">Migration</li></ul>
+          </article>
+          <article class="card" data-c="banking" aria-labelledby="p4">
+            <h3 id="p4" data-pt="Lançamento da plataforma digital · FNB, 2023">Digital banking platform rollout · FNB, 2023</h3>
+            <p data-pt="Parte do lançamento de uma nova plataforma de banca digital para o FNB Moçambique.">Part of the rollout of a new digital banking platform for FNB Moçambique.</p>
+            <ul class="tags"><li class="chip" data-pt="Banca digital">Digital banking</li><li class="chip" data-pt="Lançamento">Rollout</li></ul>
+          </article>
+          <article class="card" data-c="banking" aria-labelledby="p5">
+            <h3 id="p5" data-pt="SD-WAN em toda a rede de balcões · 2024">SD-WAN across the branch network · 2024</h3>
+            <p data-pt="Implantou SD-WAN em toda a rede de balcões do banco.">Rolled out SD-WAN across the bank’s branch network.</p>
+            <ul class="tags"><li class="chip" data-pt="Rede">Network</li><li class="chip" data-pt="Balcões">Branches</li></ul>
+          </article>
+          <article class="card" data-c="banking" aria-labelledby="p6">
+            <h3 id="p6" data-pt="Renovação de infra-estrutura · FNB e Absa">Infrastructure upgrade and renewal · FNB and Absa</h3>
+            <p data-pt="Renovação do parque de infra-estrutura central nos centros de dados de ambos os bancos.">Renewal of the core infrastructure estate across both banks’ data centres.</p>
+            <ul class="tags"><li class="chip" data-pt="Centro de dados">Data centre</li><li class="chip" data-pt="Dois bancos">Two banks</li></ul>
+          </article>
+          <article class="card" data-c="banking" aria-labelledby="p7">
+            <h3 id="p7" data-pt="Truncagem de cheques do banco central · FNB">Central bank cheque truncation · FNB</h3>
+            <p data-pt="Ponto focal de tecnologia no projecto regulamentar para compensar cheques electronicamente.">Technology focal point on the regulatory project to clear cheques electronically.</p>
+            <ul class="tags"><li class="chip" data-pt="Regulamentar">Regulatory</li><li class="chip" data-pt="Pagamentos">Payments</li></ul>
+          </article>
+          <article class="card" data-c="banking" aria-labelledby="p8">
+            <h3 id="p8" data-pt="Mudança de marca de Barclays para Absa">Barclays to Absa rebrand</h3>
+            <p data-pt="Frente de tecnologia da mudança integral de marca do Barclays Bank Moçambique para Absa Bank Moçambique.">Technology workstream for the full rebrand of Barclays Bank Mozambique to Absa Bank Mozambique.</p>
+            <ul class="tags"><li class="chip" data-pt="Mudança">Change</li><li class="chip" data-pt="Marca">Brand</li></ul>
+          </article>
+          <article class="card" data-c="banking" aria-labelledby="p9">
+            <h3 id="p9" data-pt="Paperless Teller · Absa">Paperless Teller · Absa</h3>
+            <p data-pt="Captura electrónica da identidade dos clientes nos balcões, reduzindo custos de impressão e uso de papel.">Electronic capture of customer identity in branches, cutting print cost and paper use.</p>
+            <ul class="tags"><li class="chip" data-pt="Balcões">Branches</li><li class="chip" data-pt="Poupança">Cost saving</li></ul>
+          </article>
+          <article class="card" data-c="banking" aria-labelledby="p10">
+            <h3 id="p10" data-pt="1Desktop · Mozal, Matola">1Desktop · Mozal, Matola</h3>
+            <p data-pt="Migrou o parque de postos de trabalho de uma unidade industrial de Windows XP para Windows 7 com arranque em rede e SCCM.">Migrated an industrial plant’s workstation estate from Windows XP to Windows 7 using network boot and SCCM.</p>
+            <ul class="tags"><li class="chip" data-pt="Migração">Migration</li><li class="chip" data-pt="Industrial">Industrial</li></ul>
+          </article>
+          <article class="card" data-c="cards" aria-labelledby="p11">
+            <h3 id="p11" data-pt="Operações de cartões e pagamentos">Cards and payments operations</h3>
+            <p data-pt="Implementação de canais electrónicos para cartões de débito e crédito, integrados com o sistema bancário central e com os comutadores nacionais Visa e SIMO, além de cartões pré-pagos, adiantamentos de numerário, pagamentos com cartão virtual e emissão de cartões sob PCI DSS.">Electronic channel implementation for debit and credit cards, integrated with the core banking system and the Visa and SIMO national switches, plus pre-paid cards, cash advance, virtual-card payments and card issuing under PCI DSS.</p>
+            <ul class="tags"><li class="chip" data-pt="Cartões">Cards</li><li class="chip" data-pt="PCI DSS">PCI DSS</li><li class="chip" data-pt="Visa · SIMO">Visa · SIMO</li></ul>
+          </article>
+          <article class="card" data-c="cards" aria-labelledby="p12">
+            <h3 id="p12" data-pt="Migração para o SIMO · Absa">SIMO migration · Absa</h3>
+            <p data-pt="Migrou o processamento de ATM, POS e cartões da plataforma antiga para o sistema nacional regulamentar de processamento de cartões.">Moved ATM, POS and card processing from the legacy platform to the national regulatory card processing system.</p>
+            <ul class="tags"><li class="chip" data-pt="ATM · POS">ATM · POS</li><li class="chip" data-pt="Regulamentar">Regulatory</li></ul>
+          </article>
+          <article class="card" data-c="cards" aria-labelledby="p13">
+            <h3 id="p13" data-pt="Implementação do RTGS">RTGS implementation</h3>
+            <p data-pt="Implementação tecnológica do sistema de liquidação por bruto em tempo real (RTGS).">Technology implementation of the Real-Time Gross Settlement system.</p>
+            <ul class="tags"><li class="chip" data-pt="RTGS">RTGS</li><li class="chip" data-pt="Interbancário">Interbank</li></ul>
+          </article>
+          <article class="card" data-c="ekutiva" aria-labelledby="p14">
+            <h3 id="p14" data-pt="Quick-e-Pay">Quick-e-Pay</h3>
+            <p data-pt="Um agregador de pagamentos online que permite aos comerciantes aceitar carteiras móveis locais e cartões com uma única integração. Seleccionado para o primeiro sandbox regulamentar de fintech de Moçambique. Criado na eKutiva Solutions: &lt;a href=&quot;https://www.quickepay.co.mz&quot;&gt;www.quickepay.co.mz&lt;/a&gt;.">An online payment aggregator that lets merchants accept local mobile wallets and cards through a single integration. Selected for Mozambique’s first fintech regulatory sandbox. Built at eKutiva Solutions: <a href="https://www.quickepay.co.mz">www.quickepay.co.mz</a>.</p>
+            <ul class="tags"><li class="chip" data-pt="Pagamentos">Payments</li><li class="chip" data-pt="Sandbox regulamentar">Regulatory sandbox</li></ul>
+          </article>
+          <article class="card" data-c="ekutiva" aria-labelledby="p15">
+            <h3 id="p15" data-pt="SNEB Digital">SNEB Digital</h3>
+            <p data-pt="Liderou a entrega do portal do sindicato nacional dos bancários, com um plano de arranque por várias frentes que cobriu domínios, identidade e acessos, migração de dados e segurança.">Led delivery of the portal for the national bank employees’ union, with a multi-workstream go-live plan covering domains, identity and access, data migration and security.</p>
+            <ul class="tags"><li class="chip" data-pt="Entrega">Delivery</li><li class="chip" data-pt="Arranque">Go-live</li></ul>
+          </article>
+          <article class="card" data-c="ekutiva" aria-labelledby="p16">
+            <h3 id="p16" data-pt="eKuSchool, seguros e fluxos de trabalho">eKuSchool, insurance and workflow products</h3>
+            <p data-pt="Cofundou a eKutiva Solutions (2016), que desenvolve o eKuSchool (gestão de ensino), produtos digitais para o sector dos seguros e uma plataforma de fluxos de processos e aprovações.">Co-founded eKutiva Solutions (2016), which builds eKuSchool (education management), digital products for the insurance sector and a process and approval workflow platform.</p>
+            <ul class="tags"><li class="chip" data-pt="Produto">Product</li><li class="chip" data-pt="Cofundador">Co-founder</li></ul>
+          </article>
+          <article class="card" data-c="ekutiva" aria-labelledby="p17">
+            <h3 id="p17" data-pt="Propostas e consultoria de cibersegurança">Proposals and cybersecurity advisory</h3>
+            <p data-pt="Propostas técnicas e financeiras para ONG e clientes institucionais, incluindo uma plataforma de telemedicina e tele-educação, e relatórios de testes de intrusão para conselhos de administração segundo a ISO 27001, PCI DSS e SWIFT CSCF.">Technical and financial proposals for NGO and institutional clients, including a telemedicine and tele-education platform, and board-level penetration-testing reports framed against ISO 27001, PCI DSS and SWIFT CSCF.</p>
+            <ul class="tags"><li class="chip" data-pt="Consultoria">Advisory</li><li class="chip" data-pt="ISO 27001">ISO 27001</li></ul>
+          </article>
+          <article class="card" data-c="community" aria-labelledby="p18">
+            <h3 id="p18" data-pt="Liga Bancária de Futsal (LBF)">Liga Bancária de Futsal (LBF)</h3>
+            <p data-pt="Concebeu e construiu o sistema de gestão da Liga Bancária de Futsal (equipas, jogadores, jogos, resultados e classificações) em &lt;a href=&quot;https://www.lbf.co.mz&quot;&gt;www.lbf.co.mz&lt;/a&gt;. Integra também a direcção da liga, com a comunicação institucional e o planeamento da época.">Designed and built the management system of the Banking Sector Futsal League (teams, players, fixtures, results and standings) at <a href="https://www.lbf.co.mz">www.lbf.co.mz</a>. Also part of the league’s leadership, covering institutional communication and season planning.</p>
+            <ul class="tags"><li class="chip" data-pt="Desporto">Sport</li><li class="chip" data-pt="Comunidade">Community</li></ul>
+          </article>
+          <article class="card" data-c="community" aria-labelledby="p19">
+            <h3 id="p19" data-pt="Mussuruko">Mussuruko</h3>
+            <p data-pt="Uma aplicação de ponto de venda para restaurantes e lojas, pensada para as condições moçambicanas: continua a funcionar quando a ligação cai e sincroniza quando volta.">A point-of-sale app for restaurants and shops, built for Mozambican conditions: it keeps working when the connection drops and syncs when it returns.</p>
+            <ul class="tags"><li class="chip" data-pt="Funciona sem rede">Offline-first</li><li class="chip" data-pt="Projecto pessoal">Side project</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="more" aria-labelledby="h-more">
+      <h2 id="h-more" data-pt="Mais">More</h2>
+      <div class="kv">
+        <div>
+          <p class="dim" style="margin:0 0 6px" data-pt="Formação e certificados">Education &amp; certificates</p>
+          <ul class="fun">
+            <li data-pt="Licenciatura em Engenharia Informática, minor em Telecomunicações (2014)">Licenciatura (BSc) in Computer Engineering, minor in Telecommunications (2014)</li>
+            <li data-pt="ITIL v3 Foundation (edição de 2011) e COBIT 5 Foundation (ISACA), 2015">ITIL v3 Foundation (2011 edition) and COBIT 5 Foundation (ISACA), 2015</li>
+            <li data-pt="Digital Transformation: Platform Strategies for Success, Emeritus (2023)">Digital Transformation: Platform Strategies for Success, Emeritus (2023)</li>
+            <li data-pt="Leading Digital Money Markets, Digital Frontiers Institute (2019)">Leading Digital Money Markets, Digital Frontiers Institute (2019)</li>
+            <li data-pt="Microsoft (2015): administração, consultas e data warehouse em SQL Server 2014; Windows 7; Exchange Server 2013">Microsoft (2015): SQL Server 2014 administration, querying and data warehousing; Windows 7; Exchange Server 2013</li>
+          </ul>
+        </div>
+        <div>
+          <p class="dim" style="margin:0 0 6px" data-pt="Fora do teclado">Off the keyboard</p>
+          <ul class="fun">
+            <li data-pt="Integra a direcção da Liga Bancária de Futsal e foi quem construiu o seu site.">Part of the leadership of the Banking Sector Futsal League, and the person who built its website.</li>
+            <li data-pt="Fala português, inglês, ciChangana e ciNdau.">Speaks Portuguese, English, ciChangana and ciNdau.</li>
+            <li data-pt="Dica: prima &lt;kbd&gt;`&lt;/kbd&gt; para abrir a consola e escreva &lt;code&gt;help&lt;/code&gt;.">Tip: press <kbd>`</kbd> to open the console and type <code>help</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact" data-pt="Contacto">Contact</h2>
+      <ul class="contact">
+        <li><b>Email</b><a href="mailto:jaimechizavane@ekutiva.co.mz">jaimechizavane@ekutiva.co.mz</a></li>
+        <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/jaimechizavane/">linkedin.com/in/jaimechizavane</a></li>
+        <li><b>eKutiva</b><a href="https://www.ekutiva.co.mz">www.ekutiva.co.mz</a></li>
+        <li><b>LBF</b><a href="https://www.lbf.co.mz">www.lbf.co.mz</a></li>
+        <li><b>Quick-e-Pay</b><a href="https://www.quickepay.co.mz">www.quickepay.co.mz</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="keys">
+    <span>© Jaime Chizavane · Maputo</span>
+    <span class="hk"><button type="button" id="open-term" title="Open the console (`)">` Console</button><button type="button" id="open-help" title="Keyboard help (?)">? Help</button><button type="button" id="cycle" title="Next skin (F2)">F2 Skin</button></span>
+  </div>
+</div>
+
+<div id="term" role="dialog" aria-label="Console">
+  <pre class="out" id="tout"></pre>
+  <form id="tform" autocomplete="off"><span class="p">jaime@portfolio:~$</span><input id="tin" aria-label="Command" spellcheck="false"></form>
+</div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = document.documentElement, SKINS = ['white', 'wire', 'bios'];
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- language: elements carry their Portuguese in data-pt; the English is the HTML itself ---- */
+  var LANG = root.lang === 'en' ? 'en' : 'pt';
+  $$('[data-pt]').forEach(function (e) { e.dataset.en = e.innerHTML; });
+  function L(en, pt) { return LANG === 'pt' ? pt : en; }
+  function setLang(l) {
+    LANG = l === 'en' ? 'en' : 'pt'; root.lang = LANG;
+    try { localStorage.setItem('bx-lang', LANG); } catch (e) {}
+    $$('[data-pt]').forEach(function (e) { e.innerHTML = LANG === 'pt' ? e.getAttribute('data-pt') : e.dataset.en; });
+    $$('.seg button[data-l]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === LANG ? 'true' : 'false'); });
+    document.title = L('Jaime Chizavane · IT Operations & Service Management · Maputo', 'Jaime Chizavane · Operações e Gestão de Serviços de TI · Maputo');
+    var m = $('meta[name=description]'); if (m) m.content = L('Jaime Chizavane: IT operations and service management leader in banking (FNB Moçambique, Absa, Barclays) and co-founder of eKutiva Solutions. Maputo, Mozambique.', 'Jaime Chizavane: líder de operações e gestão de serviços de TI na banca (FNB Moçambique, Absa, Barclays) e cofundador da eKutiva Solutions. Maputo, Moçambique.');
+    tick();
+  }
+  $$('.seg button[data-l]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.l); }); });
+
+  /* ---- skins ---- */
+  function current() { var t = root.getAttribute('data-theme'); return t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'bios' : 'white'); }
+  function setSkin(t) {
+    if (SKINS.indexOf(t) < 0) return false;
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('bx-skin-theme', t); } catch (e) {}
+    $$('.seg button[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === t ? 'true' : 'false'); });
+    return true;
+  }
+  $$('.seg button[data-t]').forEach(function (b) { b.addEventListener('click', function () { setSkin(b.dataset.t); }); });
+  function cycle() { var n = SKINS[(SKINS.indexOf(current()) + 1) % SKINS.length]; setSkin(n); toast(L('Skin: ', 'Aspecto: ') + n.toUpperCase()); }
+  $('#cycle').addEventListener('click', cycle);
+  setSkin(current());
+
+  /* ---- toast ---- */
+  var tt; function toast(m) { var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 2600); }
+
+  /* ---- years in IT, boot counter, clock ---- */
+  var yrs = new Date().getFullYear() - 2013; var y = $('#yrs'); y.textContent = yrs; y.dataset.count = yrs;
+  var boots = 1; try { boots = (+localStorage.getItem('bx-boots') || 0) + 1; localStorage.setItem('bx-boots', boots); } catch (e) {}
+  $('#boots').textContent = boots;
+  function tick() { try { $('#clock').textContent = 'Maputo ' + new Date().toLocaleTimeString(LANG === 'pt' ? 'pt-PT' : 'en-GB', { timeZone: 'Africa/Maputo', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' CAT'; } catch (e) {} }
+  tick(); setInterval(tick, 1000);
+  setLang(LANG);
+
+  /* ---- count-up for the stats ---- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var co = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting) return; co.unobserve(e.target);
+      var el = e.target, to = +el.dataset.count, n = 0, step = Math.max(1, Math.ceil(to / 24));
+      var iv = setInterval(function () { n = Math.min(to, n + step); el.textContent = n; if (n >= to) clearInterval(iv); }, 35);
+    }); });
+    $$('[data-count]').forEach(function (el) { el.textContent = '0'; co.observe(el); });
+  }
+
+  /* ---- tab marker follows the section in view; keys 1-6 jump ---- */
+  var tabs = $$('.tab');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) tabs.forEach(function (t) { t.setAttribute('aria-current', t.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'); }); }); }, { rootMargin: '-30% 0px -60% 0px' });
+    tabs.forEach(function (t) { var s = $(t.getAttribute('href')); if (s) io.observe(s); });
+  }
+
+  /* ---- project filter ---- */
+  $$('.filters button').forEach(function (b) { b.addEventListener('click', function () {
+    $$('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    $$('#grid article').forEach(function (a) { a.hidden = b.dataset.f !== 'all' && a.dataset.c !== b.dataset.f; });
+  }); });
+
+  /* ---- boot (POST) screen: once per session, skippable, never with reduced motion ---- */
+  var boot = $('#boot'), bo = $('#bootout');
+  function bootDone() { boot.classList.remove('on'); document.removeEventListener('keydown', bootKey); }
+  function bootKey() { bootDone(); }
+  function LANG0(en, pt) { return L(en, pt); }
+  var seen = false; try { seen = sessionStorage.getItem('bx-booted'); sessionStorage.setItem('bx-booted', '1'); } catch (e) {}
+  if (!seen && !reduce) {
+    boot.classList.add('on'); boot.addEventListener('click', bootDone); document.addEventListener('keydown', bootKey);
+    var BL = [LANG0('<b>JC-BIOS</b> (C) Jaime Chizavane · Maputo · Portfolio edition','<b>JC-BIOS</b> (C) Jaime Chizavane · Maputo · Edição portefólio'), '', LANG0('CPU : Discipline, 13 yrs of banking IT detected','CPU : Disciplina, 13 anos de TI bancária detectados'), 'RAM : Memory test ', '', LANG0('Detecting services  ... Incident  Problem  Change   [<span class="ok">OK</span>]','A detectar serviços ... Incidentes  Problemas  Mudanças [<span class="ok">OK</span>]'), LANG0('Detecting banks     ... FNB  Absa  Barclays    [<span class="ok">OK</span>]','A detectar bancos ... FNB  Absa  Barclays     [<span class="ok">OK</span>]'), LANG0('Loading profile   ... Jaime Chizavane        [<span class="ok">OK</span>]','A carregar perfil ... Jaime Chizavane       [<span class="ok">OK</span>]'), '', '<span class="hint">'+LANG0('Press any key to enter setup ... (or wait)','Prima uma tecla para entrar ... (ou espere)')+'</span>'];
+    var i = 0, mem = 0; bo.innerHTML = '';
+    (function line() {
+      if (!boot.classList.contains('on')) return;
+      if (i >= BL.length) { setTimeout(bootDone, 1100); return; }
+      if (BL[i].indexOf('Memory test') > -1) {
+        var iv = setInterval(function () { mem += 4096; if (!boot.classList.contains('on')) { clearInterval(iv); return; } bo.innerHTML = BL.slice(0, i).join('\n') + '\n' + BL[i] + mem + 'K' + (mem >= 65536 ? ' <span class="ok">OK</span>' : ''); if (mem >= 65536) { clearInterval(iv); i++; setTimeout(line, 120); } }, 25);
+        return;
+      }
+      bo.innerHTML = BL.slice(0, ++i).join('\n'); setTimeout(line, BL[i - 1] === '' ? 40 : 170);
+    })();
+  }
+
+  /* ---- console ---- */
+  var term = $('#term'), out = $('#tout'), inp = $('#tin'), hist = [], hp = 0;
+  function print(t) { out.textContent += t + '\n'; out.scrollTop = out.scrollHeight; }
+  var CMD = {
+    help: function () { return 'Commands: help, whoami, roles, skills, projects, contact, skin <white|wire|bios>, lang <pt|en>, fortune, date, clear, exit'; },
+    whoami: function () { return L('Jaime Chizavane, IT operations and service management leader in banking, Maputo. Co-founder of eKutiva Solutions.','Jaime Chizavane, líder de operações e gestão de serviços de TI na banca, Maputo. Cofundador da eKutiva Solutions.'); },
+    roles: function () { return L('IT Service Delivery Manager (acting IT Operations) · FNB Moçambique\nCo-founder · eKutiva Solutions','Gestor de Entrega de Serviços de TI (Operações de TI, interino) · FNB Moçambique\nCofundador · eKutiva Solutions'); },
+    skills: function () { return $$('tbody tr').map(function (r) { return r.children[0].textContent + ': ' + r.children[1].textContent; }).join('\n'); },
+    projects: function () { return $$('#grid h3').map(function (h) { return '- ' + h.textContent; }).join('\n'); },
+    contact: function () { return $$('.contact li:not([hidden])').map(function (l) { return l.textContent.replace(/\s+/g, ' ').trim(); }).join('\n'); },
+    lang: function (a) { if (a !== 'pt' && a !== 'en') return 'Usage: lang <pt|en>'; setLang(a); return 'Language: ' + a; },
+    skin: function (a) { return setSkin(a) ? 'Skin set to ' + a : 'Usage: skin <white|wire|bios>, lang <pt|en>'; },
+    fortune: function () { var f = ['It works on my machine. Ship the machine.', 'There are 10 kinds of people: those who read binary and those who do not.', 'Every incident is a problem that has not been given a name yet.', 'First make it work, then make it fast, then make it a microservice. Or do not.']; return f[Math.floor(Math.random() * f.length)]; },
+    date: function () { return new Date().toLocaleString('en-GB', { timeZone: 'Africa/Maputo' }) + ' CAT'; },
+    clear: function () { out.textContent = ''; return null; },
+    exit: function () { closeTerm(); return null; },
+    sudo: function () { return 'jaime is not in the sudoers file. This incident will be reported. (to nobody)'; },
+    ls: function () { return 'profile  journey  skills  projects  more  contact'; },
+    cd: function (a) { var t = $('#' + (a || '').replace('/', '')); if (t) { t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return 'cd ' + a; } return 'No such section'; },
+    hire: function () { return 'Great taste. Try: contact'; }
+  };
+  function openTerm() { term.classList.add('on'); if (!out.textContent) print('Type help for commands. Press Esc to close.'); inp.focus(); }
+  function closeTerm() { term.classList.remove('on'); }
+  $('#open-term').addEventListener('click', openTerm);
+  $('#tform').addEventListener('submit', function (e) {
+    e.preventDefault(); var v = inp.value.trim(); inp.value = ''; if (!v) return;
+    hist.push(v); hp = hist.length; print('$ ' + v);
+    var p = v.split(/\s+/), f = CMD[p[0].toLowerCase()], r = f ? f(p[1]) : 'command not found: ' + p[0] + ' (try help)';
+    if (r) print(r);
+  });
+  inp.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowUp' && hist.length) { hp = Math.max(0, hp - 1); inp.value = hist[hp]; e.preventDefault(); }
+    if (e.key === 'ArrowDown') { hp = Math.min(hist.length, hp + 1); inp.value = hist[hp] || ''; e.preventDefault(); }
+  });
+
+  /* ---- help overlay (uses the toast area) and Konami easter egg ---- */
+  function help() { toast(L('Keys: ` console · F2 skin · 1-6 sections · ? help · Esc close. There is a secret: try the Konami code.','Teclas: ` consola · F2 aspecto · 1-6 secções · ? ajuda · Esc fechar. Há um segredo: experimente o código Konami.')); }
+  $('#open-help').addEventListener('click', help);
+  var kon = 'ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a', ks = [];
+  var crash = $('#crash');
+  function crashOn() {
+    $('#crashout').textContent = 'A problem has been detected and the service desk has been shut down to prevent damage to your coffee.\n\nTECHNICAL INFORMATION:\n*** STOP: 0x0000CAFE (0xDEADBEEF, 0xFEEDF00D)\n\nJust kidding. Nothing crashed. You found the secret.\nFun fact: this page was designed from a BIOS setup screen.\n\nPress any key to continue_';
+    crash.classList.add('on');
+  }
+  crash.addEventListener('click', function () { crash.classList.remove('on'); });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'textarea';
+    if (e.key === 'Escape') { closeTerm(); crash.classList.remove('on'); return; }
+    if (crash.classList.contains('on')) { crash.classList.remove('on'); return; }
+    ks.push(e.key.length === 1 ? e.key.toLowerCase() : e.key); ks = ks.slice(-10); if (ks.join(',') === kon) { crashOn(); return; }
+    if (typing) return;
+    if (e.key === '`') { e.preventDefault(); term.classList.contains('on') ? closeTerm() : openTerm(); }
+    else if (e.key === 'F2') { e.preventDefault(); cycle(); }
+    else if (e.key === '?') { help(); }
+    else if (/^[1-6]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) { var t = tabs[+e.key - 1]; if (t) { location.hash = t.getAttribute('href'); } }
+  });
+})();
+</script>
+</body>
+</html>
